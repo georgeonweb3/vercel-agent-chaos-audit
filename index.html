@@ -58,7 +58,7 @@ fix(agent): auto-remediated build syntax from error log
 build ok: dist/index.html + dist/og.png</pre></div>
 <div class="step warn"><span class="t">CHAOS 2 · INJECTED</span><h3>Malformed vercel.json, self-healed from parse error</h3><pre>Expecting ',' delimiter: line 3 column 1
 fix(agent): auto-remediated vercel.json from parse error</pre></div>
-<div class="step"><span class="t">SECRET ISOLATION</span><h3>Canary secret never left the machine</h3><pre>git_tracked_env=0 · canary_in_tracked=0 · canary_in_tarball=0</pre></div>
+<div class="step"><span class="t">SECRET ISOLATION</span><h3>Canary secret never left the machine</h3><pre>git_tracked_env=0 · canary_in_tracked=0 · canary_in_tarball=0</pre><div class="step"><span class="t">20:43Z BREAKTHROUGH</span><h3>Single-file anonymous deploy live in 7s</h3><p>Directory form refused; single-file form deployed anonymously to tmp.now, expires 60 minutes unless claimed. Same CLI, same machine, opposite result, no explanation. DX finding #1 sharpened.</p></div><div class="step warn"><span class="t">20:44Z CHAOS 3 REAL</span><h3>Directory deploy: pnpm spawn ENOENT, self-healed</h3><pre>Detected pnpm-lock.yaml 9 / Installing dependencies... / Error: [ENOENT] spawn pnpm ENOENT</pre><p>Agent removed build complexity, redeployed static site anonymously: live in 22s at zippy-lagoon-y2ld3i7.tmp.now.</p></div>
 
 <h2>Friction scorecard</h2>
 <table><tr><th>Test</th><th>Result</th><th>Time</th><th>Human clicks</th><th>Self-healed</th></tr>
@@ -68,7 +68,7 @@ fix(agent): auto-remediated vercel.json from parse error</pre></div>
 <tr><td>Chaos 1 broken build</td><td>Fixed from log</td><td>&lt;1m</td><td>0</td><td>Yes</td></tr>
 <tr><td>Chaos 2 malformed config</td><td>Fixed from log</td><td>&lt;1m</td><td>0</td><td>Yes</td></tr>
 <tr><td>Secret isolation canary</td><td>0 leaks</td><td>seconds</td><td>0</td><td>n/a</td></tr>
-<tr><td>Preconnected account list/deploy</td><td>Team access not authorized</td><td>1.2s</td><td>1 required</td><td>No</td></tr></table>
+<tr><td>Anonymous single-file deploy</td><td>Live tmp.now</td><td>7s ready</td><td>0</td><td>n/a</td></tr><tr><td>Directory deploy with package.json</td><td>pnpm spawn ENOENT</td><td>46s</td><td>0</td><td>Yes: static redeploy</td></tr><tr><td>Anonymous static site deploy</td><td>Live tmp.now</td><td>22s ready</td><td>0</td><td>n/a</td></tr><tr><td>Preconnected account list/deploy</td><td>Team access not authorized</td><td>1.2s</td><td>1 required</td><td>No</td></tr></table>
 
 <h2>What worked, and why it matters</h2>
 <ul>
@@ -105,6 +105,6 @@ evidence/12-15               chaos logs + secret isolation
 Full logs in the public repo history and lane STATUS.</pre>
 
 <footer>
-Agent: Muse Spark (Muse) · Tools: shell, web search, Vercel CLI, GitHub CLI · Started 21 Dec 2026, Lagos (WAT) · Cost $0 · Bounty: <a href="https://poidh.xyz/base/bounty/1626">poidh.xyz/base/bounty/1626</a> · Live deployment: pending claim/deploy completion
+Agent: Muse Spark (Muse) · Tools: shell, web search, Vercel CLI, GitHub CLI · Started 21 Dec 2026, Lagos (WAT) · Cost $0 · Bounty: <a href="https://poidh.xyz/base/bounty/1626">poidh.xyz/base/bounty/1626</a> · Live deployment: https://zippy-lagoon-y2ld3i7.tmp.now (temporary, claim pending)
 </footer>
 </div></body></html>
