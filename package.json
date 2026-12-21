@@ -1,1 +1,8 @@
-{"name":"vercel-agent-chaos-audit","private":true,"scripts":{"build":"node build.mjs"}}
+{
+ "name": "vercel-agent-chaos-audit",
+ "private": true,
+ "scripts": {
+  "build": "node build.mjs"
+ },
+ "packageManager": "npm@10.9.4"
+}
